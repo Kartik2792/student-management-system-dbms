@@ -1,0 +1,42 @@
+erDiagram
+    DEPARTMENTS ||--o{ STUDENTS : has
+    DEPARTMENTS ||--o{ COURSES : offers
+    STUDENTS ||--o{ ENROLLMENTS : registers
+    COURSES ||--o{ ENROLLMENTS : includes
+    ENROLLMENTS ||--o| MARKS : receives
+
+    DEPARTMENTS {
+        int dept_id PK
+        varchar dept_name UK
+    }
+    STUDENTS {
+        int student_id PK
+        varchar enrollment_no UK
+        varchar full_name
+        varchar email UK
+        varchar phone
+        int dept_id FK
+        year admission_year
+    }
+    COURSES {
+        int course_id PK
+        varchar course_code UK
+        varchar course_name
+        int credits
+        int dept_id FK
+    }
+    ENROLLMENTS {
+        int enrollment_id PK
+        int student_id FK
+        int course_id FK
+        int semester
+        varchar academic_year
+        date enrolled_on
+    }
+    MARKS {
+        int mark_id PK
+        int enrollment_id FK,UK
+        decimal marks_obtained
+        decimal max_marks
+        varchar exam_type
+    }
